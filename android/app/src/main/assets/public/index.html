@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="مساحة يومية هادئة لتنظيم مهامك ومتابعة مواقيت الصلاة.">
+  <title>يومي — مهامك ومواقيت الصلاة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="يومي - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="2"/><path d="m10.5 16 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>يومي</strong><small>مساحة ليوم أكثر توازنًا</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="today-label" id="today-label"></span>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="تفعيل الوضع الداكن" title="تغيير المظهر">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="tasks-column" aria-labelledby="welcome-title">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> يوم جديد، فرصة جديدة</span>
+            <h1 id="welcome-title">السلام عليكم <span aria-hidden="true">☀️</span></h1>
+            <p>رتّب أولوياتك، وخذ يومك خطوة بخطوة.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <span class="art-sun"></span><span class="art-arch"></span><span class="art-plant"></span>
+          </div>
+        </div>
+
+        <section class="progress-card" aria-label="إنجاز مهام اليوم">
+          <div class="progress-heading">
+            <div><span class="section-kicker">إنجاز اليوم</span><strong id="progress-summary">٠ من ٠ مهام مكتملة</strong></div>
+            <span class="progress-percent" id="progress-percent">٠٪</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="نسبة إنجاز المهام" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+            <span id="progress-fill"></span>
+          </div>
+          <p id="progress-message">كل إنجاز صغير يقرّبك من هدفك.</p>
+        </section>
+
+        <section class="tasks-section" aria-labelledby="tasks-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">خطّط ليومك</span>
+              <h2 id="tasks-title">مهام اليوم <span class="task-count" id="task-count">٠</span></h2>
+            </div>
+            <button class="primary-button add-task-button" id="add-task-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>مهمة جديدة</span>
+            </button>
+          </div>
+
+          <div class="task-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input id="task-search" type="search" placeholder="ابحث عن مهمة..." autocomplete="off" aria-label="ابحث عن مهمة">
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">تصفية حسب التصنيف</span>
+              <select id="category-filter">
+                <option value="all">كل التصنيفات</option>
+                <option value="work">عمل</option>
+                <option value="study">دراسة</option>
+                <option value="personal">شخصي</option>
+                <option value="worship">عبادات</option>
+              </select>
+            </label>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="تصفية المهام">
+            <button class="filter-tab active" type="button" data-status="all" aria-pressed="true">الكل <span id="all-count">٠</span></button>
+            <button class="filter-tab" type="button" data-status="pending" aria-pressed="false">قيد الانتظار <span id="pending-count">٠</span></button>
+            <button class="filter-tab" type="button" data-status="completed" aria-pressed="false">مكتملة <span id="completed-count">٠</span></button>
+          </div>
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+          <template id="task-template">
+            <article class="task-card">
+              <button class="task-check" type="button" aria-label="تحديد المهمة كمكتملة">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10 3.6 3.6 7.4-7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="task-main">
+                <div class="task-title-row"><h3 class="task-title"></h3><span class="priority-badge"></span></div>
+                <div class="task-meta"><span class="category-badge"></span><span class="task-due"></span></div>
+              </div>
+              <div class="task-actions">
+                <button class="task-action edit-task" type="button" aria-label="تعديل المهمة" title="تعديل">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.4-.9L19 8.5 15.5 5 4.9 15.6 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="task-action delete-task" type="button" aria-label="حذف المهمة" title="حذف">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15m-10 0V4.5h5V7m3.5 0-.8 13h-10L6.5 7m3 3v6m5-6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </article>
+          </template>
+        </section>
+      </section>
+
+      <aside class="prayer-column" aria-labelledby="prayer-title">
+        <section class="prayer-card">
+          <div class="prayer-card-top">
+            <div class="prayer-title-wrap">
+              <span class="prayer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18m-6 0h12M8 9a4 4 0 0 1 8 0v12H8V9Zm-4 3v4m16-4v4M4 21h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div><span class="section-kicker">على موعد مع السكينة</span><h2 id="prayer-title">مواقيت الصلاة</h2></div>
+            </div>
+            <button class="icon-button refresh-button" id="refresh-prayers" type="button" aria-label="تحديث مواقيت الصلاة" title="تحديث">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4.1-1A7.5 7.5 0 0 1 18 7l2 5M4 12l2 5a7.5 7.5 0 0 0 13.1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="location-row">
+            <span class="location-pin" aria-hidden="true">⌖</span>
+            <span id="location-label">القاهرة، مصر</span>
+            <button class="text-button" id="location-settings" type="button">تغيير</button>
+          </div>
+          <div class="next-prayer-panel" id="next-prayer-panel">
+            <div class="next-prayer-info"><span>الصلاة القادمة</span><strong id="next-prayer-name">جاري التحميل...</strong></div>
+            <div class="countdown-wrap"><span id="countdown-label">الوقت المتبقي</span><strong id="countdown" dir="ltr">--:--:--</strong></div>
+          </div>
+          <div class="prayer-list" id="prayer-list" aria-live="polite">
+            <div class="prayer-loading"><span class="loader"></span> جارٍ تحميل المواقيت...</div>
+          </div>
+          <p class="prayer-note" id="prayer-note">المواقيت بتوقيت المدينة المحددة.</p>
+        </section>
+
+        <section class="adhan-card" aria-labelledby="adhan-title">
+          <div class="adhan-heading">
+            <span class="sound-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><span class="section-kicker">تنبيهك للصلاة</span><h2 id="adhan-title">إعدادات الأذان</h2></div>
+          </div>
+          <label class="field-label" for="adhan-select">صوت المؤذن</label>
+          <select class="full-select" id="adhan-select">
+            <option value="https://www.islamcan.com/audio/adhan/azan1.mp3">أذان مكة المكرمة</option>
+            <option value="https://www.islamcan.com/audio/adhan/azan2.mp3">أذان المدينة المنورة</option>
+            <option value="https://www.islamcan.com/audio/adhan/azan3.mp3">أذان بصوت مشاري العفاسي</option>
+            <option value="https://www.islamcan.com/audio/adhan/azan4.mp3">أذان بصوت عبدالباسط عبدالصمد</option>
+          </select>
+          <audio id="adhan-audio" preload="none"></audio>
+          <div class="audio-controls">
+            <button class="test-sound-button" id="test-adhan" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>
+              تجربة الصوت
+            </button>
+            <button class="mute-button" id="mute-toggle" type="button" aria-label="كتم الصوت" title="كتم الصوت">
+              <svg class="volume-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a5 5 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="volume-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13 1 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="volume-row"><label for="volume-slider">مستوى الصوت</label><input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.75"><span id="volume-value">٧٥٪</span></div>
+          <button class="enable-audio-button" id="enable-audio" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>تفعيل تنبيهات الأذان</span>
+          </button>
+          <p class="audio-status" id="audio-status" aria-live="polite">فعّل التنبيهات للسماح بتشغيل الأذان تلقائيًا.</p>
+        </section>
+
+        <div class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>«أحب الأعمال إلى الله أدومها وإن قل»</p>
+          <span>— صحيح البخاري</span>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer"><span>صُمّم ليمنح يومك مزيدًا من التوازن</span><span>بكل طمأنينة <span aria-hidden="true">♡</span></span></footer>
+  </div>
+
+  <dialog class="app-dialog task-dialog" id="task-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading"><div><span class="section-kicker">خطوة نحو يوم منظّم</span><h2 id="task-dialog-title">أضف مهمة جديدة</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="إغلاق">×</button></div>
+      <label class="field-label" for="task-title-input">عنوان المهمة</label>
+      <input class="form-control" id="task-title-input" name="title" type="text" maxlength="100" placeholder="مثال: قراءة ٢٠ صفحة" required>
+      <div class="form-grid">
+        <div><label class="field-label" for="task-category-input">التصنيف</label><select class="form-control" id="task-category-input" name="category"><option value="work">عمل</option><option value="study">دراسة</option><option value="personal">شخصي</option><option value="worship">عبادات</option></select></div>
+        <div><label class="field-label" for="task-priority-input">الأولوية</label><select class="form-control" id="task-priority-input" name="priority"><option value="high">عالية</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div>
+      </div>
+      <label class="field-label" for="task-time-input">وقت الاستحقاق <span class="optional">(اختياري)</span></label>
+      <input class="form-control time-control" id="task-time-input" name="dueTime" type="time">
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>إلغاء</button><button class="primary-button" id="save-task-button" type="submit">حفظ المهمة</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog location-dialog" id="location-dialog">
+    <form id="location-form" method="dialog">
+      <div class="dialog-heading"><div><span class="section-kicker">مواقيت حسب موقعك</span><h2>تحديد المدينة</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="إغلاق">×</button></div>
+      <label class="field-label" for="city-input">المدينة</label>
+      <input class="form-control" id="city-input" name="city" type="text" maxlength="80" placeholder="القاهرة" required>
+      <label class="field-label" for="country-input">الدولة</label>
+      <input class="form-control" id="country-input" name="country" type="text" maxlength="80" placeholder="مصر" required>
+      <button class="geo-button" id="use-location" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-13a7 7 0 1 0-14 0c0 6.8 7 13 7 13Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        استخدام موقعي الحالي
+      </button>
+      <p class="form-feedback" id="location-feedback" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>إلغاء</button><button class="primary-button" type="submit">حفظ الموقع</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog alert-dialog" id="prayer-alert">
+    <div class="alert-content">
+      <span class="alert-moon" aria-hidden="true">☾</span>
+      <span class="section-kicker">حان وقت الصلاة</span>
+      <h2 id="alert-prayer-name">حان وقت الصلاة</h2>
+      <p id="alert-prayer-message">نسأل الله القبول والطمأنينة.</p>
+      <button class="primary-button" id="dismiss-alert" type="button">حسنًا</button>
+    </div>
+  </dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
